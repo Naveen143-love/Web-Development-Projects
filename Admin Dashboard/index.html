@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fas fa-home"></i> Overview</a>
+                <a href="#" class="nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="#" class="nav-item"><i class="fas fa-users"></i> Users</a>
+                <a href="#" class="nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="#" class="nav-item"><i class="fas fa-box"></i> Products</a>
+                <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search..." id="searchInput">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <div class="notification-icon" id="notificationIcon">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notificationDropdown">
+                <h3>Notifications</h3>
+                <div class="notification-item">
+                    <i class="fas fa-user-plus"></i>
+                    <div>
+                        <p>New user registered</p>
+                        <span>2 minutes ago</span>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <i class="fas fa-shopping-bag"></i>
+                    <div>
+                        <p>New order received</p>
+                        <span>15 minutes ago</span>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <p>Server load high</p>
+                        <span>1 hour ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                    <div class="stat-details">
+                        <h3 id="totalUsers">12,458</h3>
+                        <p>Total Users</p>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-details">
+                        <h3 id="revenue">$84,250</h3>
+                        <p>Revenue</p>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 8.3%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="stat-details">
+                        <h3 id="orders">3,842</h3>
+                        <p>Orders</p>
+                        <span class="trend down"><i class="fas fa-arrow-down"></i> 2.1%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-details">
+                        <h3 id="conversion">24.8%</h3>
+                        <p>Conversion Rate</p>
+                        <span class="trend up"><i class="fas fa-arrow-up"></i> 5.2%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue Overview</h3>
+                        <select id="revenueFilter">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 6 months</option>
+                        </select>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sales Distribution</h3>
+                    </div>
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>User Growth</h3>
+                    </div>
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Traffic Sources</h3>
+                    </div>
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="table-section">
+                <div class="table-header">
+                    <h3>Recent Orders</h3>
+                    <div class="table-actions">
+                        <input type="text" placeholder="Filter table..." id="tableFilter">
+                        <button class="btn-primary"><i class="fas fa-download"></i> Export</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">Order ID <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(1)">Customer <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(2)">Product <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(3)">Amount <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(4)">Status <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable(5)">Date <i class="fas fa-sort"></i></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

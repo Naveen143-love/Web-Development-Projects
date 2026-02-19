@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery with Filters</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Image Gallery</h1>
+        
+        <div class="controls">
+            <div class="upload-section">
+                <label for="fileInput" class="upload-btn">📁 Import Photos</label>
+                <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            </div>
+
+            <input type="text" id="searchInput" placeholder="Search images...">
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="nature">Nature</button>
+                <button class="filter-btn" data-filter="city">City</button>
+                <button class="filter-btn" data-filter="animals">Animals</button>
+                <button class="filter-btn" data-filter="food">Food</button>
+                <button class="filter-btn" data-filter="uploaded">My Photos</button>
+            </div>
+
+            <select id="sortSelect">
+                <option value="default">Sort by Default</option>
+                <option value="name">Sort by Name</option>
+                <option value="category">Sort by Category</option>
+            </select>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+        <div id="modal" class="modal">
+            <span class="close">&times;</span>
+            <img class="modal-content" id="modalImg">
+            <div class="modal-info">
+                <h2 id="modalTitle"></h2>
+                <p id="modalCategory"></p>
+                
+                <div class="image-filters">
+                    <button class="effect-btn active" data-filter="none">Original</button>
+                    <button class="effect-btn" data-filter="grayscale">Grayscale</button>
+                    <button class="effect-btn" data-filter="sepia">Sepia</button>
+                    <button class="effect-btn" data-filter="blur">Blur</button>
+                    <button class="effect-btn" data-filter="brightness">Bright</button>
+                    <button class="effect-btn" data-filter="contrast">Contrast</button>
+                    <button class="effect-btn" data-filter="saturate">Saturate</button>
+                    <button class="effect-btn" data-filter="invert">Invert</button>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="prevBtn">← Previous</button>
+                    <button id="downloadBtn">Download</button>
+                    <button id="nextBtn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

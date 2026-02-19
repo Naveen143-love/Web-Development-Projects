@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Price Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Crypto Price Tracker</h1>
+            <div class="controls">
+                <select id="currency">
+                    <option value="usd">USD</option>
+                    <option value="eur">EUR</option>
+                    <option value="gbp">GBP</option>
+                </select>
+                <button id="refreshBtn">🔄 Refresh</button>
+            </div>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search cryptocurrencies...">
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-label">Total Market Cap</span>
+                <span class="stat-value" id="totalMarketCap">Loading...</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">24h Volume</span>
+                <span class="stat-value" id="totalVolume">Loading...</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">BTC Dominance</span>
+                <span class="stat-value" id="btcDominance">Loading...</span>
+            </div>
+        </div>
+
+        <div class="watchlist">
+            <h2>📌 Watchlist</h2>
+            <div id="watchlistContainer" class="crypto-grid"></div>
+        </div>
+
+        <div class="crypto-list">
+            <h2>🔥 Top Cryptocurrencies</h2>
+            <div id="cryptoContainer" class="crypto-grid"></div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

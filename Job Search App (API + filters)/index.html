@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-briefcase"></i> Job Finder</h1>
+                <div style="display: flex; gap: 10px;">
+                    <button class="favorites-btn" onclick="toggleApplications()" style="background: #51cf66;">
+                        <i class="fas fa-file-alt"></i> My Applications (<span id="appCount">0</span>)
+                    </button>
+                    <button class="favorites-btn" onclick="toggleFavorites()">
+                        <i class="fas fa-heart"></i> Favorites (<span id="favCount">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-section">
+            <div class="search-bar">
+                <div style="position: relative; flex: 2;">
+                    <input type="text" id="searchInput" placeholder="Job title, keywords, or company" autocomplete="off">
+                    <div id="searchSuggestions" class="suggestions-dropdown"></div>
+                </div>
+                <div style="position: relative; flex: 1;">
+                    <input type="text" id="locationInput" placeholder="Location" autocomplete="off">
+                    <div id="locationSuggestions" class="suggestions-dropdown"></div>
+                </div>
+                <button onclick="searchJobs()" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+
+            <button class="filter-toggle" onclick="toggleFilters()">
+                <i class="fas fa-filter"></i> Filters
+            </button>
+
+            <div class="filters" id="filters">
+                <div class="filter-group">
+                    <label>Location</label>
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Noida">Noida</option>
+                        <option value="Gurgaon">Gurgaon</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Job Type</label>
+                    <select id="jobType">
+                        <option value="">All Types</option>
+                        <option value="full_time">Full Time</option>
+                        <option value="part_time">Part Time</option>
+                        <option value="contract">Contract</option>
+                        <option value="permanent">Permanent</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Salary Range (Min)</label>
+                    <input type="number" id="minSalary" placeholder="Min salary">
+                </div>
+
+                <div class="filter-group">
+                    <label>Date Posted</label>
+                    <select id="datePosted">
+                        <option value="">Any time</option>
+                        <option value="1">Last 24 hours</option>
+                        <option value="3">Last 3 days</option>
+                        <option value="7">Last week</option>
+                        <option value="30">Last month</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select id="sortBy">
+                        <option value="relevance">Relevance</option>
+                        <option value="date">Date</option>
+                        <option value="salary">Salary</option>
+                    </select>
+                </div>
+
+                <button onclick="applyFilters()" class="apply-btn">Apply Filters</button>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <div id="loadingSpinner" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading jobs...
+            </div>
+
+            <div id="resultsInfo" class="results-info"></div>
+
+            <div id="jobsList" class="jobs-list"></div>
+
+            <div id="pagination" class="pagination"></div>
+        </div>
+
+        <div id="favoritesPanel" class="favorites-panel">
+            <div class="panel-header">
+                <h2>Favorite Jobs</h2>
+                <button onclick="toggleFavorites()" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="favoritesList" class="favorites-list"></div>
+        </div>
+
+        <div id="applicationsPanel" class="favorites-panel">
+            <div class="panel-header">
+                <h2>My Applications</h2>
+                <button onclick="toggleApplications()" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="applicationsList" class="favorites-list"></div>
+        </div>
+    </main>
+
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeApplyModal()">&times;</span>
+            <h2>Apply for Job</h2>
+            <form id="applyForm" onsubmit="submitApplication(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="applicantName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="applicantEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="applicantPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Current Location *</label>
+                    <input type="text" id="applicantLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Total Experience (Years) *</label>
+                    <input type="number" id="applicantExperience" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Current/Expected CTC (₹ LPA) *</label>
+                    <input type="number" id="applicantCTC" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Resume/CV Link *</label>
+                    <input type="url" id="applicantResume" placeholder="Google Drive or Dropbox link" required>
+                </div>
+                <div class="form-group">
+                    <label>Cover Letter</label>
+                    <textarea id="applicantCover" rows="4" placeholder="Why are you a good fit for this role?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

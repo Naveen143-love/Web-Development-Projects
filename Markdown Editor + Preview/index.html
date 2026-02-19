@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor + Preview</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Markdown Editor</h1>
+            <div class="toolbar">
+                <button id="helpBtn" title="How to Use" class="help-btn">❓ Help</button>
+                <button id="themeToggle" title="Toggle Theme">🌓</button>
+                <button id="fullscreen" title="Fullscreen">⛶</button>
+                <button id="copyBtn" title="Copy Markdown">📋</button>
+                <button id="exportHtml" title="Export HTML">💾 HTML</button>
+                <button id="exportMd" title="Export MD">💾 MD</button>
+                <button id="clearBtn" title="Clear All">🗑️</button>
+            </div>
+        </header>
+        
+        <div class="stats">
+            <span>Words: <strong id="wordCount">0</strong></span>
+            <span>Characters: <strong id="charCount">0</strong></span>
+            <span id="saveStatus">✓ Auto-saved</span>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-panel">
+                <h3>Editor</h3>
+                <textarea id="editor" placeholder="# Start writing markdown here...
+
+## Features
+- Live preview
+- Syntax highlighting
+- Export options
+- Dark/Light mode
+
+```javascript
+console.log('Hello World!');
+```
+
+**Bold** *Italic* `code`"></textarea>
+            </div>
+            
+            <div class="preview-panel">
+                <h3>Preview</h3>
+                <div id="preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>📚 How to Use Markdown Editor</h2>
+            
+            <div class="help-section">
+                <h3>🎯 Quick Start</h3>
+                <p>Start typing in the left panel and see live preview on the right!</p>
+            </div>
+
+            <div class="help-section">
+                <h3>✨ Toolbar Features</h3>
+                <ul>
+                    <li><strong>❓ Help</strong> - Show this guide</li>
+                    <li><strong>🌓 Theme</strong> - Toggle dark/light mode</li>
+                    <li><strong>⛶ Fullscreen</strong> - Expand to fullscreen</li>
+                    <li><strong>📋 Copy</strong> - Copy markdown to clipboard</li>
+                    <li><strong>💾 HTML/MD</strong> - Export as HTML or Markdown file</li>
+                    <li><strong>🗑️ Clear</strong> - Clear all content</li>
+                </ul>
+            </div>
+
+            <div class="help-section">
+                <h3>📝 Markdown Syntax</h3>
+                <div class="syntax-examples">
+                    <div class="syntax-item">
+                        <code># Heading 1</code>
+                        <span>→</span>
+                        <strong>Large heading</strong>
+                    </div>
+                    <div class="syntax-item">
+                        <code>**bold text**</code>
+                        <span>→</span>
+                        <strong>bold text</strong>
+                    </div>
+                    <div class="syntax-item">
+                        <code>*italic text*</code>
+                        <span>→</span>
+                        <em>italic text</em>
+                    </div>
+                    <div class="syntax-item">
+                        <code>`code`</code>
+                        <span>→</span>
+                        <code>inline code</code>
+                    </div>
+                    <div class="syntax-item">
+                        <code>[link](url)</code>
+                        <span>→</span>
+                        <span style="color: #4a90e2;">clickable link</span>
+                    </div>
+                    <div class="syntax-item">
+                        <code>- list item</code>
+                        <span>→</span>
+                        <span>• Bullet point</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3>💡 Pro Tips</h3>
+                <ul>
+                    <li>Press <kbd>Tab</kbd> for indentation</li>
+                    <li>Your work auto-saves every second</li>
+                    <li>Use ``` for code blocks with syntax highlighting</li>
+                    <li>Supports tables, blockquotes, and images</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

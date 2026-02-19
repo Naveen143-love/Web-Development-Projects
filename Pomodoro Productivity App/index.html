@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Productivity App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍅 Pomodoro Timer</h1>
+            <div class="header-controls">
+                <button class="icon-btn" id="focusMode" title="Focus Mode">🎯</button>
+                <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </div>
+        </header>
+
+        <div class="timer-section">
+            <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+                <button class="mode-btn" data-mode="short">Short Break</button>
+                <button class="mode-btn" data-mode="long">Long Break</button>
+            </div>
+
+            <div class="timer-display">
+                <div class="progress-ring">
+                    <svg width="300" height="300">
+                        <circle cx="150" cy="150" r="140" class="progress-ring-circle"></circle>
+                        <circle cx="150" cy="150" r="140" class="progress-ring-bar"></circle>
+                    </svg>
+                    <div class="time" id="timeDisplay">25:00</div>
+                </div>
+            </div>
+
+            <div class="timer-controls">
+                <button class="btn-primary" id="startBtn">Start</button>
+                <button class="btn-secondary" id="resetBtn">Reset</button>
+            </div>
+
+            <div class="session-info">
+                <p>Sessions Completed: <span id="sessionCount">0</span></p>
+            </div>
+
+            <div class="timer-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="autoStart">
+                    <span>Auto-start next session</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="quote-section" id="quoteSection" style="display:none;">
+            <p class="quote-text" id="quoteText"></p>
+        </div>
+
+        <div class="tasks-section">
+            <h2>Tasks</h2>
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="What are you working on?">
+                <select id="taskPriority" class="priority-select">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <button id="addTaskBtn">Add</button>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-header">
+                <h3>Today's Stats</h3>
+                <button class="btn-export" id="exportBtn">📥 Export</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalPomodoros">0</span>
+                    <span class="stat-label">Pomodoros</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="totalMinutes">0</span>
+                    <span class="stat-label">Minutes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="tasksCompleted">0</span>
+                    <span class="stat-label">Tasks Done</span>
+                </div>
+            </div>
+            <div class="weekly-chart">
+                <h4>Weekly Progress</h4>
+                <div class="chart" id="weeklyChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" id="closeSettings">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Pomodoro Duration (minutes)</label>
+                    <input type="number" id="pomodoroTime" min="1" max="60" value="25">
+                </div>
+                <div class="setting-group">
+                    <label>Short Break (minutes)</label>
+                    <input type="number" id="shortBreakTime" min="1" max="30" value="5">
+                </div>
+                <div class="setting-group">
+                    <label>Long Break (minutes)</label>
+                    <input type="number" id="longBreakTime" min="1" max="60" value="15">
+                </div>
+                <div class="setting-group">
+                    <label>Notification Sound</label>
+                    <select id="soundSelect">
+                        <option value="bell">🔔 Bell</option>
+                        <option value="chime">🎵 Chime</option>
+                        <option value="ding">✨ Ding</option>
+                        <option value="none">🔇 None</option>
+                    </select>
+                    <button class="btn-test" id="testSound">Test</button>
+                </div>
+                <div class="setting-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showQuotes">
+                        <span>Show motivational quotes</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="saveSettings">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

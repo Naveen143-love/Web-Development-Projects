@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+}
+
+.start-screen, .quiz-screen, .result-screen, .leaderboard-screen {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: none;
+}
+
+.start-screen.active, .quiz-screen.active, .result-screen.active, .leaderboard-screen.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stats span {
+    color: #666;
+}
+
+.stats strong {
+    color: #333;
+}
+
+.timer {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 70px;
+    text-align: center;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.timer.warning {
+    background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s;
+}
+
+.question-container {
+    margin: 30px 0;
+}
+
+#question {
+    color: #333;
+    font-size: 1.4em;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.options {
+    display: grid;
+    gap: 15px;
+}
+
+.option {
+    padding: 20px;
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+.option:hover {
+    background: #e9ecef;
+    border-color: #667eea;
+    transform: translateX(5px);
+}
+
+.option.correct {
+    background: #51cf66;
+    color: white;
+    border-color: #51cf66;
+    animation: correctAnim 0.5s;
+}
+
+.option.wrong {
+    background: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    animation: wrongAnim 0.5s;
+}
+
+.option.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+@keyframes correctAnim {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes wrongAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.lifelines {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.lifelines button {
+    background: linear-gradient(135deg, #ffd93d 0%, #ff9800 100%);
+    padding: 10px;
+    font-size: 14px;
+}
+
+.lifelines button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result-stats {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.result-stats p {
+    margin: 15px 0;
+    font-size: 18px;
+    color: #666;
+}
+
+.result-stats strong {
+    color: #667eea;
+    font-size: 20px;
+}
+
+.leaderboard-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.leaderboard-filters button {
+    background: #e9ecef;
+    color: #333;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.leaderboard-filters button.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#leaderboardList {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 20px 0;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin: 10px 0;
+    transition: all 0.3s;
+}
+
+.leaderboard-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.leaderboard-item.top1 {
+    background: linear-gradient(135deg, #ffd93d 0%, #ff9800 100%);
+    color: white;
+}
+
+.leaderboard-item.top2 {
+    background: linear-gradient(135deg, #c0c0c0 0%, #808080 100%);
+    color: white;
+}
+
+.leaderboard-item.top3 {
+    background: linear-gradient(135deg, #cd7f32 0%, #8b4513 100%);
+    color: white;
+}
+
+.rank {
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 40px;
+}
+
+.player-info {
+    flex: 1;
+    margin: 0 15px;
+}
+
+.player-name {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.player-details {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.player-score {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+button.danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .start-screen, .quiz-screen, .result-screen, .leaderboard-screen {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .stats {
+        font-size: 14px;
+    }
+    
+    .timer {
+        padding: 10px 15px;
+        font-size: 18px;
+    }
+}

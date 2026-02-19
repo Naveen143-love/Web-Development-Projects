@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board - Trello Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Kanban Board</h1>
+            <button class="btn-add-column" id="addColumnBtn">+ Add Column</button>
+        </header>
+        
+        <div class="board" id="board">
+            <div class="column" data-column-id="1">
+                <div class="column-header">
+                    <h2 contenteditable="true" class="column-title">To Do</h2>
+                    <div class="column-actions">
+                        <span class="task-count">0</span>
+                        <button class="btn-delete-column">×</button>
+                    </div>
+                </div>
+                <button class="btn-add-task">+ Add Task</button>
+                <div class="tasks" data-column="1"></div>
+            </div>
+
+            <div class="column" data-column-id="2">
+                <div class="column-header">
+                    <h2 contenteditable="true" class="column-title">In Progress</h2>
+                    <div class="column-actions">
+                        <span class="task-count">0</span>
+                        <button class="btn-delete-column">×</button>
+                    </div>
+                </div>
+                <button class="btn-add-task">+ Add Task</button>
+                <div class="tasks" data-column="2"></div>
+            </div>
+
+            <div class="column" data-column-id="3">
+                <div class="column-header">
+                    <h2 contenteditable="true" class="column-title">Done</h2>
+                    <div class="column-actions">
+                        <span class="task-count">0</span>
+                        <button class="btn-delete-column">×</button>
+                    </div>
+                </div>
+                <button class="btn-add-task">+ Add Task</button>
+                <div class="tasks" data-column="3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Task</h2>
+            <input type="text" id="taskTitle" placeholder="Task title" maxlength="100">
+            <textarea id="taskDescription" placeholder="Task description" rows="4"></textarea>
+            <div class="priority-selector">
+                <label>Priority:</label>
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelBtn">Cancel</button>
+                <button class="btn-save" id="saveBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

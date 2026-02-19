@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App - Rich Text Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sticky-note"></i> My Notes</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search notes..." class="search-box">
+                <button id="addNoteBtn" class="btn-primary"><i class="fas fa-plus"></i> New Note</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="filter-tabs">
+                    <button class="tab active" data-filter="all">All Notes</button>
+                    <button class="tab" data-filter="favorites">Favorites</button>
+                </div>
+                <div id="notesList" class="notes-list"></div>
+            </aside>
+
+            <main class="editor-section">
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-file-alt"></i>
+                    <p>Select a note or create a new one</p>
+                </div>
+
+                <div id="editorContainer" class="editor-container" style="display: none;">
+                    <div class="note-header">
+                        <input type="text" id="noteTitle" placeholder="Note Title" class="note-title-input">
+                        <div class="note-actions">
+                            <button id="favoriteBtn" class="icon-btn" title="Favorite"><i class="far fa-star"></i></button>
+                            <button id="colorBtn" class="icon-btn" title="Color"><i class="fas fa-palette"></i></button>
+                            <button id="exportBtn" class="icon-btn" title="Export"><i class="fas fa-download"></i></button>
+                            <button id="deleteBtn" class="icon-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="colorPicker" class="color-picker" style="display: none;">
+                        <div class="color-option" data-color="#ffffff"></div>
+                        <div class="color-option" data-color="#ffe4e1"></div>
+                        <div class="color-option" data-color="#e1f5ff"></div>
+                        <div class="color-option" data-color="#e8f5e9"></div>
+                        <div class="color-option" data-color="#fff9c4"></div>
+                        <div class="color-option" data-color="#f3e5f5"></div>
+                    </div>
+
+                    <div class="toolbar">
+                        <button class="tool-btn" data-command="bold" title="Bold"><i class="fas fa-bold"></i></button>
+                        <button class="tool-btn" data-command="italic" title="Italic"><i class="fas fa-italic"></i></button>
+                        <button class="tool-btn" data-command="underline" title="Underline"><i class="fas fa-underline"></i></button>
+                        <button class="tool-btn" data-command="strikeThrough" title="Strikethrough"><i class="fas fa-strikethrough"></i></button>
+                        <span class="separator"></span>
+                        <button class="tool-btn" data-command="insertUnorderedList" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                        <button class="tool-btn" data-command="insertOrderedList" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                        <span class="separator"></span>
+                        <button class="tool-btn" data-command="justifyLeft" title="Align Left"><i class="fas fa-align-left"></i></button>
+                        <button class="tool-btn" data-command="justifyCenter" title="Align Center"><i class="fas fa-align-center"></i></button>
+                        <button class="tool-btn" data-command="justifyRight" title="Align Right"><i class="fas fa-align-right"></i></button>
+                        <span class="separator"></span>
+                        <select class="tool-select" id="fontSize">
+                            <option value="1">Small</option>
+                            <option value="3" selected>Normal</option>
+                            <option value="5">Large</option>
+                            <option value="7">Huge</option>
+                        </select>
+                        <input type="color" id="textColor" class="tool-color" title="Text Color">
+                    </div>
+
+                    <div id="editor" class="editor" contenteditable="true"></div>
+
+                    <div class="note-footer">
+                        <span id="charCount">0 characters</span>
+                        <span id="lastModified">Last modified: Never</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle"><button id="themeBtn">🌙</button></div>
+    <div class="container">
+        <div class="weather-app">
+            <h1>🌤️ Weather App</h1>
+            <div class="location-btn"><button id="currentLocationBtn">📍 Use Current Location</button></div>
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name...">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="unit-toggle"><button id="unitBtn" class="active">°C</button></div>
+            <div id="loading" class="loading hidden"><div class="spinner"></div><p>Loading...</p></div>
+            <div id="error" class="error hidden"></div>
+            <div id="weatherDisplay" class="weather-display hidden">
+                <div class="location"><h2 id="cityName"></h2><p id="country"></p><p id="dateTime"></p></div>
+                <div class="weather-icon"><img id="weatherIcon" src="" alt="Weather Icon"></div>
+                <div class="temperature"><h1 id="temp"></h1><p id="condition"></p><p id="feelsLike"></p></div>
+                <div class="weather-details">
+                    <div class="detail-item"><span class="icon">💧</span><span class="label">Humidity</span><span id="humidity" class="value"></span></div>
+                    <div class="detail-item"><span class="icon">💨</span><span class="label">Wind Speed</span><span id="windSpeed" class="value"></span></div>
+                    <div class="detail-item"><span class="icon">🌡️</span><span class="label">Pressure</span><span id="pressure" class="value"></span></div>
+                    <div class="detail-item"><span class="icon">👁️</span><span class="label">Visibility</span><span id="visibility" class="value"></span></div>
+                </div>
+                <div class="sun-times">
+                    <div class="sun-item"><span>🌅 Sunrise</span><span id="sunrise"></span></div>
+                    <div class="sun-item"><span>🌇 Sunset</span><span id="sunset"></span></div>
+                </div>
+            </div>
+            <div id="recentSearches" class="recent-searches hidden"><h3>Recent Searches</h3><div id="searchList"></div></div>
+        </div>
+        <footer><p>Developed by OBIREDDY GARI NAVEEN KUMAR REDDY (23691A2898)</p></footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

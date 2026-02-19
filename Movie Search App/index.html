@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineSearch — OMDB Movie Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="animated-bg"></div>
+
+  <header>
+    <div class="logo">🎬 CINE<span>SEARCH</span></div>
+    <nav class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle Theme">☀️</button>
+      <button class="icon-btn" id="favBtn" title="Favourites">❤️ <span id="favCount">0</span></button>
+      <button class="icon-btn" id="historyBtn" title="History">🕘</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Your Next<br/><span class="accent">Favourite Film</span></h1>
+      <p class="hero-sub">Search millions of movies & series with OMDB</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search movies, shows, series..." autocomplete="off"/>
+        <select id="typeFilter">
+          <option value="">All</option>
+          <option value="movie">Movies</option>
+          <option value="series">Series</option>
+          <option value="episode">Episodes</option>
+        </select>
+        <select id="yearFilter">
+          <option value="">Any Year</option>
+        </select>
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-section">
+    <h2 class="section-title">Quick Search</h2>
+    <div class="genre-pills">
+      <button class="pill" data-q="avengers">🔥 Avengers</button>
+      <button class="pill" data-q="batman">🦇 Batman</button>
+      <button class="pill" data-q="star wars">⭐ Star Wars</button>
+      <button class="pill" data-q="harry potter">⚡ Harry Potter</button>
+      <button class="pill" data-q="lord of the rings">💍 LOTR</button>
+      <button class="pill" data-q="matrix">🕶️ Matrix</button>
+      <button class="pill" data-q="jurassic">🦖 Jurassic</button>
+      <button class="pill" data-q="spider">🕷️ Spider-Man</button>
+    </div>
+  </section>
+
+  <section class="results-section" id="resultsSection" style="display:none">
+    <div class="results-header">
+      <h2 class="section-title" id="resultsTitle">Results</h2>
+      <div class="sort-bar">
+        <label>Sort:</label>
+        <select id="sortSelect">
+          <option value="default">Default</option>
+          <option value="year-desc">Year ↓</option>
+          <option value="year-asc">Year ↑</option>
+          <option value="title-asc">Title A-Z</option>
+          <option value="title-desc">Title Z-A</option>
+        </select>
+        <button class="view-btn active" id="gridView" title="Grid View">⊞</button>
+        <button class="view-btn" id="listView" title="List View">☰</button>
+      </div>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <aside class="panel" id="favPanel">
+    <div class="panel-header">
+      <h3>❤️ Favourites</h3>
+      <button class="close-panel" id="closeFav">✕</button>
+    </div>
+    <div class="panel-list" id="favList"></div>
+    <button class="clear-btn" id="clearFav">Clear All</button>
+  </aside>
+
+  <aside class="panel" id="histPanel">
+    <div class="panel-header">
+      <h3>🕘 History</h3>
+      <button class="close-panel" id="closeHist">✕</button>
+    </div>
+    <div class="panel-list" id="histList"></div>
+    <button class="clear-btn" id="clearHist">Clear History</button>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="movieModal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <div class="loader" id="loader"><div class="spinner"></div><p>Searching...</p></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

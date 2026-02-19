@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - E-Commerce Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="auth-section" class="auth-container">
+            <div class="auth-box">
+                <h1>ShopHub</h1>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+                
+                <form id="login-form" class="auth-form active">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                    <p class="error-msg" id="login-error"></p>
+                </form>
+                
+                <form id="register-form" class="auth-form">
+                    <input type="text" id="reg-name" placeholder="Full Name" required>
+                    <input type="email" id="reg-email" placeholder="Email" required>
+                    <input type="password" id="reg-password" placeholder="Password (min 6 chars)" required>
+                    <input type="password" id="reg-confirm" placeholder="Confirm Password" required>
+                    <button type="submit">Register</button>
+                    <p class="error-msg" id="reg-error"></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="main-section" class="hidden">
+            <nav class="navbar">
+                <div class="nav-left">
+                    <h2>ShopHub</h2>
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search products...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button id="theme-toggle" class="icon-btn">🌙</button>
+                    <button id="wishlist-btn" class="icon-btn">❤️ <span id="wishlist-count">0</span></button>
+                    <button id="cart-btn" class="icon-btn">🛒 <span id="cart-count">0</span></button>
+                    <button id="orders-btn" class="icon-btn">📦</button>
+                    <span id="user-name"></span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </nav>
+
+            <div class="main-content">
+                <aside class="sidebar">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <label><input type="checkbox" value="electronics" class="category-filter"> Electronics</label>
+                        <label><input type="checkbox" value="fashion" class="category-filter"> Fashion</label>
+                        <label><input type="checkbox" value="home" class="category-filter"> Home & Kitchen</label>
+                        <label><input type="checkbox" value="books" class="category-filter"> Books</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <label><input type="radio" name="price" value="all" class="price-filter" checked> All</label>
+                        <label><input type="radio" name="price" value="0-1000" class="price-filter"> ₹0 - ₹1000</label>
+                        <label><input type="radio" name="price" value="1000-3000" class="price-filter"> ₹1000 - ₹3000</label>
+                        <label><input type="radio" name="price" value="3000+" class="price-filter"> ₹3000+</label>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Rating</h4>
+                        <label><input type="radio" name="rating" value="all" class="rating-filter" checked> All</label>
+                        <label><input type="radio" name="rating" value="4" class="rating-filter"> 4★ & above</label>
+                        <label><input type="radio" name="rating" value="3" class="rating-filter"> 3★ & above</label>
+                    </div>
+                    <button id="clear-filters">Clear Filters</button>
+                </aside>
+
+                <main class="products-section">
+                    <div class="products-header">
+                        <h3>Products</h3>
+                        <select id="sort-select">
+                            <option value="default">Sort by</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Rating</option>
+                        </select>
+                    </div>
+                    <div id="products-grid" class="products-grid"></div>
+                </main>
+            </div>
+        </div>
+
+        <div id="cart-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Shopping Cart</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div id="cart-items"></div>
+                <div class="cart-footer">
+                    <h3>Total: ₹<span id="cart-total">0</span></h3>
+                    <button id="checkout-btn">Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="wishlist-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Wishlist</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div id="wishlist-items"></div>
+            </div>
+        </div>
+
+        <div id="orders-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Order History</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div id="orders-list"></div>
+            </div>
+        </div>
+
+        <div id="product-modal" class="modal hidden">
+            <div class="modal-content product-detail">
+                <button class="close-btn">&times;</button>
+                <div id="product-detail-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-image">
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400&h=200&fit=crop" alt="Motivation" class="header-bg">
+                </div>
+                <div class="header-text">
+                    <h1>🎯 Habit Tracker</h1>
+                    <p class="subtitle">Build better habits, one day at a time</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="horizontal-dates">
+            <button class="scroll-btn" id="scrollLeft">‹</button>
+            <div class="dates-scroll" id="datesScroll"></div>
+            <button class="scroll-btn" id="scrollRight">›</button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Current Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="longestStreak">0</div>
+                <div class="stat-label">Longest Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalDays">0</div>
+                <div class="stat-label">Total Days</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completionRate">0%</div>
+                <div class="stat-label">Completion Rate</div>
+            </div>
+        </div>
+
+        <div class="habit-input">
+            <input type="text" id="habitInput" placeholder="Add a new habit..." maxlength="30">
+            <button id="addHabitBtn">Add Habit</button>
+        </div>
+
+        <div class="habits-list" id="habitsList"></div>
+
+        <div class="view-toggle">
+            <button class="toggle-btn active" data-view="calendar">📅 Calendar View</button>
+            <button class="toggle-btn" data-view="heatmap">🔥 Heatmap View</button>
+        </div>
+
+        <div class="calendar-section" id="calendarView">
+            <div class="calendar-header">
+                <button id="prevMonth">←</button>
+                <h2 id="currentMonth"></h2>
+                <button id="nextMonth">→</button>
+                <button id="todayBtn">Today</button>
+            </div>
+            <div class="calendar-grid">
+                <div class="weekday-header">Sun</div>
+                <div class="weekday-header">Mon</div>
+                <div class="weekday-header">Tue</div>
+                <div class="weekday-header">Wed</div>
+                <div class="weekday-header">Thu</div>
+                <div class="weekday-header">Fri</div>
+                <div class="weekday-header">Sat</div>
+                <div id="calendarDays"></div>
+            </div>
+        </div>
+
+        <div class="calendar-section" id="heatmapView" style="display: none;">
+            <div class="calendar-header">
+                <button id="prevMonthHeat">←</button>
+                <h2 id="currentMonthHeat"></h2>
+                <button id="nextMonthHeat">→</button>
+            </div>
+            <div class="heatmap-container">
+                <div class="weekday-labels">
+                    <span>Mon</span>
+                    <span>Wed</span>
+                    <span>Fri</span>
+                </div>
+                <div id="heatmap"></div>
+                <div class="legend">
+                    <span>Less</span>
+                    <div class="legend-colors">
+                        <div class="legend-box level-0"></div>
+                        <div class="legend-box level-1"></div>
+                        <div class="legend-box level-2"></div>
+                        <div class="legend-box level-3"></div>
+                        <div class="legend-box level-4"></div>
+                    </div>
+                    <span>More</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="motivational-section">
+            <div class="quote-card">
+                <div class="quote-image">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=300&fit=crop" alt="Motivation" id="motivationImg">
+                </div>
+                <div class="quote-content">
+                    <p class="quote" id="motivationalQuote"></p>
+                    <p class="quote-author" id="quoteAuthor"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Goal Setting</h3>
+                <p>Set and track your daily habits</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Analytics</h3>
+                <p>Visualize your consistency</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Never miss a habit</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Achievements</h3>
+                <p>Earn badges and rewards</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="exportBtn">📥 Export Data</button>
+            <button id="importBtn">📤 Import Data</button>
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

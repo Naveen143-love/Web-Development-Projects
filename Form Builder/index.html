@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Form Builder</h1>
+            <div class="actions">
+                <button id="previewBtn" class="btn">👁️ Preview</button>
+                <button id="exportBtn" class="btn">💾 Export</button>
+                <button id="importBtn" class="btn">📂 Import</button>
+                <button id="clearBtn" class="btn danger">🗑️ Clear</button>
+            </div>
+        </header>
+
+        <div class="main">
+            <aside class="sidebar">
+                <h3>Field Types</h3>
+                <div class="field-list">
+                    <div class="field-item" draggable="true" data-type="text">
+                        <span>📝</span> Text Input
+                    </div>
+                    <div class="field-item" draggable="true" data-type="email">
+                        <span>📧</span> Email
+                    </div>
+                    <div class="field-item" draggable="true" data-type="number">
+                        <span>🔢</span> Number
+                    </div>
+                    <div class="field-item" draggable="true" data-type="tel">
+                        <span>📞</span> Phone
+                    </div>
+                    <div class="field-item" draggable="true" data-type="textarea">
+                        <span>📄</span> Textarea
+                    </div>
+                    <div class="field-item" draggable="true" data-type="select">
+                        <span>📋</span> Dropdown
+                    </div>
+                    <div class="field-item" draggable="true" data-type="checkbox">
+                        <span>☑️</span> Checkbox
+                    </div>
+                    <div class="field-item" draggable="true" data-type="radio">
+                        <span>🔘</span> Radio
+                    </div>
+                    <div class="field-item" draggable="true" data-type="date">
+                        <span>📅</span> Date
+                    </div>
+                    <div class="field-item" draggable="true" data-type="file">
+                        <span>📎</span> File Upload
+                    </div>
+                </div>
+            </aside>
+
+            <main class="canvas" id="canvas">
+                <div class="empty-state">
+                    <p>👆 Drag fields here to build your form</p>
+                </div>
+            </main>
+
+            <aside class="properties" id="properties">
+                <h3>Properties</h3>
+                <div class="empty-props">Select a field to edit</div>
+            </aside>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" accept=".json" style="display:none">
+
+    <script src="script.js"></script>
+</body>
+</html>

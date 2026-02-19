@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="display-section">
+                <div class="history" id="history"></div>
+                <input type="text" class="display" id="display" value="0" readonly>
+            </div>
+            
+            <div class="memory-bar">
+                <button class="mem-btn" onclick="memoryClear()">MC</button>
+                <button class="mem-btn" onclick="memoryRecall()">MR</button>
+                <button class="mem-btn" onclick="memoryAdd()">M+</button>
+                <button class="mem-btn" onclick="memorySubtract()">M-</button>
+                <span class="memory-indicator" id="memIndicator"></span>
+            </div>
+
+            <div class="buttons">
+                <button class="btn function" onclick="clearAll()">AC</button>
+                <button class="btn function" onclick="clearEntry()">C</button>
+                <button class="btn function" onclick="backspace()">⌫</button>
+                <button class="btn operator" onclick="appendOperator('/')">÷</button>
+
+                <button class="btn function" onclick="calculate('sin')">sin</button>
+                <button class="btn function" onclick="calculate('cos')">cos</button>
+                <button class="btn function" onclick="calculate('tan')">tan</button>
+                <button class="btn operator" onclick="appendOperator('*')">×</button>
+
+                <button class="btn function" onclick="calculate('log')">log</button>
+                <button class="btn function" onclick="calculate('ln')">ln</button>
+                <button class="btn function" onclick="appendOperator('^')">x^y</button>
+                <button class="btn operator" onclick="appendOperator('-')">−</button>
+
+                <button class="btn function" onclick="calculate('sqrt')">√</button>
+                <button class="btn function" onclick="calculate('factorial')">x!</button>
+                <button class="btn function" onclick="appendValue('(')">(</button>
+                <button class="btn operator" onclick="appendOperator('+')">+</button>
+
+                <button class="btn number" onclick="appendValue('7')">7</button>
+                <button class="btn number" onclick="appendValue('8')">8</button>
+                <button class="btn number" onclick="appendValue('9')">9</button>
+                <button class="btn function" onclick="appendValue('%')">%</button>
+
+                <button class="btn number" onclick="appendValue('4')">4</button>
+                <button class="btn number" onclick="appendValue('5')">5</button>
+                <button class="btn number" onclick="appendValue('6')">6</button>
+                <button class="btn function" onclick="appendValue(')')">)</button>
+
+                <button class="btn number" onclick="appendValue('1')">1</button>
+                <button class="btn number" onclick="appendValue('2')">2</button>
+                <button class="btn number" onclick="appendValue('3')">3</button>
+                <button class="btn function" onclick="appendValue('π')">π</button>
+
+                <button class="btn number" onclick="appendValue('0')">0</button>
+                <button class="btn number" onclick="appendValue('.')">.</button>
+                <button class="btn function" onclick="appendValue('e')">e</button>
+                <button class="btn equals" onclick="evaluateExpression()">=</button>
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3>History</h3>
+                    <button onclick="clearHistory()">Clear</button>
+                </div>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

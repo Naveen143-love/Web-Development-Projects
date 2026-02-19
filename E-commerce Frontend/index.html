@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Premium Electronics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="wrapper">
+            <h1 class="brand"><i class="fas fa-bolt"></i> TechStore</h1>
+            <div class="search">
+                <input type="text" id="search" placeholder="Search products...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="actions">
+                <button class="btn-icon" id="cartIcon"><i class="fas fa-shopping-bag"></i><span id="cartBadge">0</span></button>
+                <button class="btn-icon" id="favIcon"><i class="fas fa-star"></i><span id="favBadge">0</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h2>Premium Tech Products</h2>
+        <p>Discover the latest gadgets and electronics</p>
+    </div>
+
+    <div class="wrapper">
+        <div class="filters">
+            <button class="filter-btn active" data-cat="all">All</button>
+            <button class="filter-btn" data-cat="Phones">Phones</button>
+            <button class="filter-btn" data-cat="Laptops">Laptops</button>
+            <button class="filter-btn" data-cat="Audio">Audio</button>
+            <button class="filter-btn" data-cat="Wearables">Wearables</button>
+            <select id="sortBy">
+                <option value="default">Sort By</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+            </select>
+        </div>
+
+        <div id="products" class="grid"></div>
+    </div>
+
+    <div id="cartDrawer" class="drawer">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Shopping Bag</h3>
+                <button class="close-drawer"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="cartList"></div>
+            <div class="drawer-footer">
+                <div class="total">
+                    <span>Total:</span>
+                    <strong id="totalPrice">$0</strong>
+                </div>
+                <button class="btn-checkout" id="checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="favDrawer" class="drawer">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Favorites</h3>
+                <button class="close-drawer"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="favList"></div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
